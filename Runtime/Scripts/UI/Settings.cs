@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using VastMetaverseTools.Avatars;
 using VastMetaverseTools.Managers;
 using VastMetaverseTools.Player;
 using VastMetaverseTools.UI;
@@ -24,9 +25,8 @@ namespace VastMetaverseTools
 
         public CanvasGroup SettingsPanelGroup => _settingsPanelGroup;
 
-        private OptionsManager _optionsManager;
-
-        private bool _shown;
+        private CharacterCustomizer _characterCustomizer;
+        private bool _panelActive;
         private bool _lastFullScreen;
 
         private void Awake()
@@ -37,8 +37,7 @@ namespace VastMetaverseTools
                 _toggleButton.onClick.AddListener(ToggleSettingsPanel);
             }
             _settingsPanelGroup.gameObject.SetActive(true);
-
-            _optionsManager = GetComponent<OptionsManager>();
+            _characterCustomizer = GetComponent<CharacterCustomizer>();
 
             _volumeSlider = FindControl(_volumeSlider, "VolumeSlider");
             _sensitivitySlider = FindControl(_sensitivitySlider, "SensitivitySlider");
@@ -48,7 +47,7 @@ namespace VastMetaverseTools
 
         private void Start()
         {
-            SetSettingsPanelShown(false);
+            SetPanelActive(false);
             SetUpControls();
         }
 
@@ -133,14 +132,14 @@ namespace VastMetaverseTools
 
         private void ToggleSettingsPanel()
         {
-            _optionsManager.ChangePanel(_settingsPanelGroup);
-            //SetSettingsPanelShown(!_shown);
+            SetPanelActive(!_panelActive);
+            if (_panelActive && _characterCustomizer != null) _characterCustomizer.SetPanelActive(false);
         }
 
-        private void SetSettingsPanelShown(bool shown)
+        public void SetPanelActive(bool active)
         {
-            _shown = shown;
-            UIHelper.SetCanvasGroupActive(_settingsPanelGroup, shown);
+            _panelActive = active;
+            UIHelper.SetCanvasGroupActive(_settingsPanelGroup, active);
         }
     }
 }

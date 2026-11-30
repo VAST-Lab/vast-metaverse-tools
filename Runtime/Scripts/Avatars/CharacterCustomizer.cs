@@ -23,8 +23,8 @@ namespace VastMetaverseTools.Avatars
         public static int SelectedAvatarIndex { get; private set; } = -1;
         public static event Action<int> OnLocalAvatarSelected;
 
-        private OptionsManager _optionsManager;
-        private bool _shown;
+        private Settings _settings;
+        private bool _panelActive;
 
         private void Awake()
         {
@@ -35,13 +35,12 @@ namespace VastMetaverseTools.Avatars
                 _toggleButton.onClick.AddListener(ToggleAvatarGallery);
             }
             _avatarGalleryGroup.gameObject.SetActive(true);
-
-            _optionsManager = GetComponent<OptionsManager>();
+            _settings = GetComponent<Settings>();
         }
 
         private void Start()
         {
-            SetAvatarGalleryShown(false);
+            SetPanelActive(false);
             FillAvatarIcons();
         }
 
@@ -68,13 +67,14 @@ namespace VastMetaverseTools.Avatars
 
         private void ToggleAvatarGallery()
         {
-            _optionsManager.ChangePanel(_avatarGalleryGroup);
-            //SetAvatarGalleryShown(!_shown);
+            SetPanelActive(!_panelActive);
+            if (_panelActive && _settings != null) _settings.SetPanelActive(false);
         }
-        private void SetAvatarGalleryShown(bool shown)
+
+        public void SetPanelActive(bool active)
         {
-            _shown = shown;
-            UIHelper.SetCanvasGroupActive(_avatarGalleryGroup, shown);
+            _panelActive = active;
+            UIHelper.SetCanvasGroupActive(_avatarGalleryGroup, active);
         }
     }
 }
