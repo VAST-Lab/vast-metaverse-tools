@@ -54,7 +54,8 @@ namespace VastMetaverseTools.Attachments
         {
             foreach ((var location, var obj) in _attachments)
             {
-                if (_attachmentTransforms.TryGetValue(location, out Transform t))
+                if (obj == null) continue;
+                if (_attachmentTransforms.TryGetValue(location, out Transform t) && t != null)
                 {
                     obj.transform.SetPositionAndRotation(t.TransformPoint(obj.PositionOffset), t.rotation * Quaternion.Euler(obj.RotationOffset));
                 }
@@ -130,7 +131,7 @@ namespace VastMetaverseTools.Attachments
             foreach (var kvp in _followers)
             {
                 kvp.Value.RemoveWhere(x => x == null);
-                if (_attachmentTransforms.TryGetValue(kvp.Key, out Transform t))
+                if (_attachmentTransforms.TryGetValue(kvp.Key, out Transform t) && t != null)
                 {
                     foreach (var follower in kvp.Value)
                     {

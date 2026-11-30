@@ -50,6 +50,8 @@ namespace VastMetaverseTools.Avatars
 
         private void Start()
         {
+            if (_currentAvatar != null || _defaultAvatar == null) return;
+
             if (_defaultAvatar.TryGetComponent(out Animator animator))
             {
                 if (_animController != null) _animController.SetAnimator(animator);
@@ -189,7 +191,11 @@ namespace VastMetaverseTools.Avatars
 
         private void SetupAvatar(GameObject avatarGameObject)
         {
-            if (_defaultAvatar != null) Destroy(_defaultAvatar);
+            if (_defaultAvatar != null)
+            {
+                Destroy(_defaultAvatar);
+                _defaultAvatar = null;
+            }
             if (_currentAvatar != null) Destroy(_currentAvatar);
 
             _currentAvatar = avatarGameObject;
@@ -238,9 +244,9 @@ namespace VastMetaverseTools.Avatars
 
         private void Update()
         {
-            if (_currentVrmInstance == null) return;
+            if (_currentVrmInstance == null || _currentVrmInstance.Runtime == null) return;
 
-            if (_blinker != null)
+            if (_blinker != null && _currentVrmInstance.Runtime.Expression != null)
             {
                 _currentVrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Blink, _blinker.BlinkValue);
             }
@@ -252,7 +258,7 @@ namespace VastMetaverseTools.Avatars
 
         private void UpdateLookAtTarget()
         {
-            if (_lookAtTarget == null || _currentVrmInstance == null) return;
+            if (_lookAtTarget == null || _currentVrmInstance == null || _currentVrmInstance.Runtime == null || _currentVrmInstance.Runtime.LookAt == null) return;
 
             var (yaw, pitch) = _currentVrmInstance.Runtime.LookAt.CalculateYawPitchFromLookAtPosition(_lookAtTarget.position);
             _currentVrmInstance.Runtime.LookAt.SetYawPitchManually(yaw, pitch);
@@ -260,7 +266,7 @@ namespace VastMetaverseTools.Avatars
 
         private void UpdateEmotions()
         {
-            if (_autoExpression == null || _currentVrmInstance == null) return;
+            if (_autoExpression == null || _currentVrmInstance == null || _currentVrmInstance.Runtime == null || _currentVrmInstance.Runtime.Expression == null) return;
 
             _currentVrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Happy, _autoExpression.Happy);
             _currentVrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Angry, _autoExpression.Angry);
@@ -271,7 +277,7 @@ namespace VastMetaverseTools.Avatars
 
         private void UpdateLipSync()
         {
-            if (_lipSync == null || _currentVrmInstance == null) return;
+            if (_lipSync == null || _currentVrmInstance == null || _currentVrmInstance.Runtime == null || _currentVrmInstance.Runtime.Expression == null) return;
 
             _currentVrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Aa, _lipSync.Aa);
             _currentVrmInstance.Runtime.Expression.SetWeight(ExpressionKey.Ih, _lipSync.Ih);

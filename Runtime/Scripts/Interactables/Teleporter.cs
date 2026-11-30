@@ -19,11 +19,12 @@ namespace VastMetaverseTools.Interactables
 
         protected override void UpdateTrigger(bool insideTrigger, PlayerController player)
         {
-            if (insideTrigger)
-            {
-                player.TeleportTo(_targetLocation);
-                _onTeleportEvent?.Invoke();
-            }
+            if (!insideTrigger || player == null || _targetLocation == null) return;
+            if (player.SyncedObject != null && !player.SyncedObject.IsOwner) return;
+            if (player.AnimController != null && player.AnimController.IsSeated) return;
+
+            player.TeleportTo(_targetLocation);
+            _onTeleportEvent?.Invoke();
         }
 
         /*

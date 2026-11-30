@@ -39,9 +39,9 @@ namespace VastMetaverseTools.Interactables
             {
                 _seatedLocalPlayer = player;
                 controller.LockEverything(true);
+                if (player.GetComponentInChildren<PlayerAnimationController>(true) is PlayerAnimationController animator) animator.SetSeated(true);
                 controller.TeleportTo(transform.position + Vector3.up * _seatedPlayerOffset, transform.rotation);
                 interactor.SetOverrideInteractor(this, true);
-                if (player.GetComponentInChildren<PlayerAnimationController>(true) is PlayerAnimationController animator) animator.SetSeated(true);
 
                 _syncedObject.RequestLock();
             }
