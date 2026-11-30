@@ -109,23 +109,28 @@ namespace VastMetaverseTools.Player
             SetCursorLocked(false);
         }
 
+        private void OnDestroy()
+        {
+            Managers.MetaverseManager.ClearLocalPlayer(this);
+        }
+
         private void Update()
         {
-            if (!SyncedObject.IsOwner) return;
+            if (SyncedObject == null || !SyncedObject.IsOwner) return;
             HandleCursorLock();
             HandleCameraInput();
         }
 
         private void FixedUpdate()
         {
-            if (!SyncedObject.IsOwner) return;
+            if (SyncedObject == null || !SyncedObject.IsOwner) return;
             CheckGrounded();
             HandleMovement();
         }
 
         private void LateUpdate()
         {
-            if (!SyncedObject.IsOwner) return;
+            if (SyncedObject == null || !SyncedObject.IsOwner) return;
             UpdateCamera();
         }
 
@@ -141,15 +146,12 @@ namespace VastMetaverseTools.Player
         {
             transform.SetPositionAndRotation(position, rotation);
             _yaw = rotation.eulerAngles.y;
-            if (_rb != null)
+            if (_rb != null && !_rb.isKinematic)
             {
                 _rb.position = position;
                 _rb.rotation = rotation;
-                if (!_rb.isKinematic)
-                {
-                    _rb.linearVelocity = Vector3.zero;
-                    _rb.angularVelocity = Vector3.zero;
-                }
+                _rb.linearVelocity = Vector3.zero;
+                _rb.angularVelocity = Vector3.zero;
                 _rb.Sleep();
             }
             Physics.SyncTransforms();
@@ -327,6 +329,7 @@ namespace VastMetaverseTools.Player
 
         private void UpdateCamera()
         {
+            if (_cameraTarget == null) return;
             Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
             Vector3 direction = rotation * Vector3.back;
             Vector3 desiredPosition = _cameraTarget.position + direction * _currentZoom;

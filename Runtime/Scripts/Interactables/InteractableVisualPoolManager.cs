@@ -63,7 +63,7 @@ namespace VastMetaverseTools.Interactables
             _staleKeys.Clear();
             foreach (var kvp in _activeVisuals)
             {
-                if (!visibleItems.Contains(kvp.Key) || !kvp.Key.CanInteract)
+                if (kvp.Key == null || !visibleItems.Contains(kvp.Key) || !kvp.Key.CanInteract)
                 {
                     _pool.Release(kvp.Value);
                     _staleKeys.Add(kvp.Key);

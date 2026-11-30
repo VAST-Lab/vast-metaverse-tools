@@ -53,6 +53,21 @@ namespace VastMetaverseTools.Managers
             if (Instance != null && LocalPlayer == null) Instance.SpawnSingleplayer();
         }
 
+        public static void SpawnSingleplayerAt(Vector3 position, Quaternion rotation)
+        {
+            if (Instance == null || LocalPlayer != null) return;
+            var player = Instantiate(Instance._playerPrefab, position, rotation);
+            Instance.RegisterLocalPlayer(player);
+        }
+
+        public static void ClearLocalPlayer(PlayerController player)
+        {
+            if (LocalPlayer == player)
+            {
+                LocalPlayer = null;
+            }
+        }
+
         public void SpawnSingleplayer()
         {
             GetSpawnTransform(out Vector3 spawnPos, out Quaternion spawnRot);

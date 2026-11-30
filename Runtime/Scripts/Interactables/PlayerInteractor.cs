@@ -56,13 +56,17 @@ namespace VastMetaverseTools.Interactables
 
         private void Update()
         {
-            if (!_playerController.SyncedObject.IsOwner) return;
+            if (_playerController == null || _playerController.SyncedObject == null || !_playerController.SyncedObject.IsOwner) return;
 
             UpdateInteractables();
 
             if (_checkUpdateUI && !HasOverrideInteractor)
             {
-                UIManager.Instance.SetOverridePrompts(PlayerAttachmentManager.HeldItem != null ? "Drop" : null, null);
+                _checkUpdateUI = false;
+                if (UIManager.Instance != null)
+                {
+                    UIManager.Instance.SetOverridePrompts(PlayerAttachmentManager.HeldItem != null ? "Drop" : null, null);
+                }
             }
         }
 
@@ -71,7 +75,10 @@ namespace VastMetaverseTools.Interactables
             if (set)
             {
                 _overrideInteractor = interactor;
-                UIManager.Instance.SetOverridePrompts(_overrideInteractor.PrimaryInteractText, _overrideInteractor.SecondaryInteractText);
+                if (UIManager.Instance != null)
+                {
+                    UIManager.Instance.SetOverridePrompts(_overrideInteractor.PrimaryInteractText, _overrideInteractor.SecondaryInteractText);
+                }
             }
             else if (_overrideInteractor == interactor)
             {
