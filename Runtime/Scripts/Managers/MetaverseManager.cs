@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using VastMetaverseTools.Player;
+using VastMetaverseTools.Avatars;
 
 namespace VastMetaverseTools.Managers
 {
@@ -11,8 +12,10 @@ namespace VastMetaverseTools.Managers
         [SerializeField] private PlayerController _playerPrefab;
         [SerializeField] private RuntimeAnimatorController _playerAnimController;
         [SerializeField] private InputActionAsset _playerInputMapping;
+        [SerializeField] private AvatarReferenceList _avatarReferences;
         [SerializeField] private string _websiteUrl;
         [SerializeField] private bool _supportCurrency;
+        [SerializeField] private GameObject _currencyPanel;
 
         public static string WebsiteUrl => Instance._websiteUrl;
         public static PlayerController LocalPlayer { get; private set; }
@@ -20,10 +23,12 @@ namespace VastMetaverseTools.Managers
 
         public RuntimeAnimatorController PlayerAnimController => _playerAnimController;
         public InputActionAsset PlayerInputMapping => _playerInputMapping;
+        public AvatarReferenceList AvatarReferences => _avatarReferences;
 
         private void Awake()
         {
             Instance = this;
+            if (_currencyPanel != null) _currencyPanel.SetActive(_supportCurrency);
         }
 
         private void Start()

@@ -13,7 +13,8 @@ namespace VastMetaverseTools.Avatars
         [SerializeField] private CanvasGroup _avatarGalleryGroup;
         [SerializeField] private RectTransform _avatarIconParent;
         [SerializeField] private AvatarItem _avatarIconPrefab;
-        [SerializeField] private List<AvatarReference> _avatars;
+
+        private List<AvatarReference> _avatars;
 
         public CanvasGroup AvatarGalleryGroup => _avatarGalleryGroup;
         public AvatarReference GetAvatar(int index) => _avatars[index];
@@ -27,6 +28,7 @@ namespace VastMetaverseTools.Avatars
 
         private void Awake()
         {
+            _avatars = MetaverseManager.Instance.AvatarReferences.AvatarList;
             if (_toggleButton != null)
             {
                 _toggleButton.onClick.RemoveAllListeners();

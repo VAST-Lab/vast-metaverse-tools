@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace VastMetaverseTools.Avatars
 {
-    [CreateAssetMenu(fileName = "New Avatar Reference", menuName = "TulsaUnion/AvatarReference")]
+    [CreateAssetMenu(fileName = "New Avatar Reference", menuName = "MetaversePackage/AvatarReference")]
     public class AvatarReference : ScriptableObject
     {
         [SerializeField] private string _name;

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09ba2e3f81e7cdb45914d8a1323d602a, type: 3}
+  m_Name: Avatar Reference List
+  m_EditorClassIdentifier: VastMetaverseTools.Runtime::VastMetaverseTools.Avatars.AvatarReferenceList
+  _avatarList:
+  - {fileID: 11400000, guid: eab75691a799dbb47995036804b3fc17, type: 2}
+  - {fileID: 11400000, guid: 2c501388a5785ac449a9a16a8ae9efac, type: 2}
+  - {fileID: 11400000, guid: 98d801088b955574591773ce659f8932, type: 2}
+  - {fileID: 11400000, guid: 5ca42c8e24631cf41aae6fd5a88ecebc, type: 2}
+  - {fileID: 11400000, guid: 84f35b9ae2e1469489d778dde4244c5a, type: 2}
+  - {fileID: 11400000, guid: 386c4eceac4a96347a331f1ed4a6f789, type: 2}

@@ -301,7 +301,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2413806693520163455, guid: cd6488634fa4f6e4b99633ee94039bd7, type: 3}
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -826,16 +826,6 @@ MonoBehaviour:
   _avatarGalleryGroup: {fileID: 6362321414052010318}
   _avatarIconParent: {fileID: 3823068068325694042}
   _avatarIconPrefab: {fileID: 936919405996224886, guid: e13e8e6b77d61044680a49f974833374, type: 3}
-  _avatars:
-  - {fileID: 11400000, guid: 2c501388a5785ac449a9a16a8ae9efac, type: 2}
-  - {fileID: 11400000, guid: 98d801088b955574591773ce659f8932, type: 2}
-  - {fileID: 11400000, guid: 5ca42c8e24631cf41aae6fd5a88ecebc, type: 2}
-  - {fileID: 11400000, guid: 84f35b9ae2e1469489d778dde4244c5a, type: 2}
-  - {fileID: 11400000, guid: 386c4eceac4a96347a331f1ed4a6f789, type: 2}
-  - {fileID: 11400000, guid: 9854d9cc48f3ef74d98801a049d7570b, type: 2}
-  - {fileID: 11400000, guid: 8838328f69884d1458a19b3faca95e9b, type: 2}
-  - {fileID: 11400000, guid: f970e796b6ecc4c4882efc67c2140a85, type: 2}
-  - {fileID: 11400000, guid: 64912b4ce445f2348acdc6162a39b242, type: 2}
 --- !u!114 &6959679158512270784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -862,6 +852,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _toggleButton: {fileID: 1422851682582771450}
   _settingsPanelGroup: {fileID: 3667075204587301322}
+  _volumeSlider: {fileID: 0}
+  _sensitivitySlider: {fileID: 0}
+  _cameraLockToggle: {fileID: 0}
+  _fullscreenToggle: {fileID: 0}
 --- !u!1 &2495393927312015611
 GameObject:
   m_ObjectHideFlags: 0
@@ -1515,7 +1509,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Currency: '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1563,7 +1557,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000u
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -1809,7 +1803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1817,7 +1811,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 7175521830830924091, guid: 103fc381433b771469732603f6e80030, type: 3}
-  m_Type: 1
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2198,7 +2192,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2413806693520163455, guid: cd6488634fa4f6e4b99633ee94039bd7, type: 3}
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3270,7 +3264,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[F] Throw'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -3318,7 +3312,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000u
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3407,7 +3401,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[E] Drop'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -3455,7 +3449,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000u
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4580,8 +4574,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000031589178}
-  m_SizeDelta: {x: 0, y: 300}
+  m_AnchoredPosition: {x: 23, y: -0.000031589178}
+  m_SizeDelta: {x: -46, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &7233604909101931245
 MonoBehaviour:

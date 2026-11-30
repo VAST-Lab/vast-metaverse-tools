@@ -17,6 +17,8 @@ namespace VastMetaverseTools.Networking
 
         public bool IsOwner { get; private set; } = true;
         public bool IsNetworked { get; private set; }
+        public bool IsLocked { get; private set; }
+        public bool IsLockedByLocal { get; private set; }
 
         private readonly Dictionary<string, string> _syncedState = new Dictionary<string, string>();
         public IReadOnlyDictionary<string, string> SyncedState => _syncedState;
@@ -24,9 +26,12 @@ namespace VastMetaverseTools.Networking
         public event Action<NetworkSyncedObject> OnOwnershipRequested;
         public event Action<NetworkSyncedObject, string, string> OnStateSyncRequested;
         public event Action<NetworkSyncedObject, string, string> OnEventBroadcastRequested;
+        public event Action<NetworkSyncedObject> OnLockRequested;
+        public event Action<NetworkSyncedObject> OnUnlockRequested;
 
         public event Action<string, string> OnStateChanged;
         public event Action<string, string> OnEventReceived;
+        public event Action<bool, bool> OnLockStateChanged;
 
         public void TakeOwnership()
         {
@@ -98,6 +103,39 @@ namespace VastMetaverseTools.Networking
         public bool TryGetSyncedState(string key, out string value)
         {
             return _syncedState.TryGetValue(key, out value);
+        }
+
+        public void RequestLock()
+        {
+            if (!IsNetworked || OnLockRequested == null)
+            {
+                ApplyLockState(true, true);
+                return;
+            }
+
+            OnLockRequested.Invoke(this);
+        }
+
+        public void ReleaseLock()
+        {
+            if (!IsNetworked || OnUnlockRequested == null)
+            {
+                ApplyLockState(false, false);
+                return;
+            }
+
+            OnUnlockRequested.Invoke(this);
+        }
+
+        public void ApplyLockState(bool isLocked, bool isLockedByLocal)
+        {
+            bool changed = IsLocked != isLocked || IsLockedByLocal != isLockedByLocal;
+            IsLocked = isLocked;
+            IsLockedByLocal = isLocked && isLockedByLocal;
+            if (changed)
+            {
+                OnLockStateChanged?.Invoke(IsLocked, IsLockedByLocal);
+            }
         }
     }
 }
