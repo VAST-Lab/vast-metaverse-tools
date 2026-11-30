@@ -287,11 +287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 955619bd4bac67b4ca1da325eee62da1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _syncObject: {fileID: 1375002409261934136}
-  _input: {fileID: 1764926337405083273}
-  _animator: {fileID: 6085361972250498159}
-  _rb: {fileID: 1722668391955395100}
-  _cameraTarget: {fileID: 6671393725076923356}
   _moveSpeed: 3
   _runSpeed: 6.875
   _jumpHeight: 0.5
@@ -305,11 +300,13 @@ MonoBehaviour:
   _cameraReturnSpeed: 5
   _maxReturnSpeed: 120
   _mouseSensitivity: 0.1
-  _zoomSpeed: 2
+  _cameraLock: 0
+  _zoomSpeed: 0.8
   _zoomSmoothSpeed: 10
   _minZoom: 0
-  _maxZoom: 10
+  _maxZoom: 5
   _tpsMinZoom: 2
+  _zoomAmountToHide: 1
   _cameraCollisionRadius: 0.2
   _cameraCollisionLayers:
     serializedVersion: 2
@@ -319,6 +316,10 @@ MonoBehaviour:
   _groundLayers:
     serializedVersion: 2
     m_Bits: 1
+  _input: {fileID: 1764926337405083273}
+  _animator: {fileID: 6085361972250498159}
+  _rb: {fileID: 1722668391955395100}
+  _cameraTarget: {fileID: 6671393725076923356}
 --- !u!114 &5369977176466826423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,10 +348,6 @@ MonoBehaviour:
   _syncTransform: 1
   _syncRigidbody: 1
   _syncAnimator: 1
-  _saveWithSpace: 0
-  _destroyOnCreatorDisconnect: 0
-  _destroyOnOwnerDisconnect: 1
-  _syncVariables: []
 --- !u!1001 &1805350576743152573
 PrefabInstance:
   m_ObjectHideFlags: 0
