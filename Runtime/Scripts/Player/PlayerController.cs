@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using VastMetaverseTools.Networking;
 
 namespace VastMetaverseTools.Player
@@ -33,6 +35,8 @@ namespace VastMetaverseTools.Player
         [SerializeField] private float _minZoom = 0f;
         [SerializeField] private float _maxZoom = 10f;
         [SerializeField] private float _tpsMinZoom = 2f;
+        [Tooltip("Hide the local player model (keeping its shadow) when camera zoom is below this value.")]
+        [SerializeField] private float _zoomAmountToHide = 1f;
         [SerializeField] private float _cameraCollisionRadius = 0.2f;
         [SerializeField] private LayerMask _cameraCollisionLayers = 1;
 
@@ -56,6 +60,8 @@ namespace VastMetaverseTools.Player
 
         private float _currentZoom = 5f;
         private float _zoomVelocity;
+        private readonly List<Renderer> _renderers = new List<Renderer>();
+        private readonly Dictionary<Renderer, ShadowCastingMode> _originalShadows = new Dictionary<Renderer, ShadowCastingMode>();
         private float _currentAnimationBlend;
         private float _yaw;
         private float _pitch;
@@ -334,6 +340,18 @@ namespace VastMetaverseTools.Player
             }
 
             CameraManager.MoveCamera(desiredPosition, rotation);
+            UpdatePlayerVisibility();
+        }
+
+        private void UpdatePlayerVisibility()
+        {
+            bool shouldHide = _currentZoom < _zoomAmountToHide;
+            GetComponentsInChildren(true, _renderers);
+            foreach (Renderer r in _renderers)
+            {
+                if (!_originalShadows.ContainsKey(r)) _originalShadows[r] = r.shadowCastingMode;
+                r.shadowCastingMode = shouldHide ? ShadowCastingMode.ShadowsOnly : _originalShadows[r];
+            }
         }
     }
 }
