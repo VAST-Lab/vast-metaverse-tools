@@ -28,7 +28,6 @@ namespace VastMetaverseTools.Avatars
 
         private void Awake()
         {
-            _avatars = MetaverseManager.Instance.AvatarReferences.AvatarList;
             if (_toggleButton != null)
             {
                 _toggleButton.onClick.RemoveAllListeners();
@@ -40,6 +39,7 @@ namespace VastMetaverseTools.Avatars
 
         private void Start()
         {
+            _avatars = MetaverseManager.Instance.AvatarReferences.AvatarList;
             SetPanelActive(false);
             FillAvatarIcons();
         }
