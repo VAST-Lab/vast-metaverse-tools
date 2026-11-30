@@ -50,9 +50,12 @@ namespace VastMetaverseTools.Player
         public NetworkSyncedObject SyncedObject { get; private set; }
         public PlayerInputReader InputReader => _input;
         public PlayerAnimationController AnimController => _animator;
+        public float CurrentZoom => _currentZoom;
+        public float TargetZoom => _targetZoom;
         public event System.Action<Vector3, Quaternion> OnTeleported;
 
         private float _currentZoom = 5f;
+        private float _zoomVelocity;
         private float _currentAnimationBlend;
         private float _yaw;
         private float _pitch;
@@ -250,7 +253,8 @@ namespace VastMetaverseTools.Player
                 _targetZoom = Mathf.Clamp(_targetZoom, _minZoom, _maxZoom);
             }
 
-            _currentZoom = Mathf.Lerp(_currentZoom, _targetZoom, Time.deltaTime * _zoomSmoothSpeed);
+            float smoothTime = _zoomSmoothSpeed > 0f ? 1.5f / _zoomSmoothSpeed : 0.01f;
+            _currentZoom = Mathf.SmoothDamp(_currentZoom, _targetZoom, ref _zoomVelocity, smoothTime);
         }
 
         private void HandleMovement()
