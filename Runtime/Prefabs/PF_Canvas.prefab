@@ -778,7 +778,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7475655090968929732}
   - component: {fileID: 9015295220262626965}
-  - component: {fileID: 6959679158512270784}
   - component: {fileID: 7314144769174852402}
   m_Layer: 5
   m_Name: OptionsPanel
@@ -826,18 +825,6 @@ MonoBehaviour:
   _avatarGalleryGroup: {fileID: 6362321414052010318}
   _avatarIconParent: {fileID: 3823068068325694042}
   _avatarIconPrefab: {fileID: 936919405996224886, guid: e13e8e6b77d61044680a49f974833374, type: 3}
---- !u!114 &6959679158512270784
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2362620033482836379}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d2ed32234d9d2b458fc33d0e8ea253f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &7314144769174852402
 MonoBehaviour:
   m_ObjectHideFlags: 0

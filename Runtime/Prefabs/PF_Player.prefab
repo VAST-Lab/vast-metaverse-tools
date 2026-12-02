@@ -307,15 +307,15 @@ MonoBehaviour:
   _maxZoom: 5
   _tpsMinZoom: 2
   _zoomAmountToHide: 1
-  _cameraCollisionRadius: 0.2
+  _cameraCollisionRadius: 0.5
   _cameraCollisionLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 7169
   _groundCheckOffset: 0.1
   _groundCheckRadius: 0.3
   _groundLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 1025
   _input: {fileID: 1764926337405083273}
   _animator: {fileID: 6085361972250498159}
   _rb: {fileID: 1722668391955395100}
